@@ -1,0 +1,77 @@
+<%- include('../partials/header') %>
+    <div class="container">
+        <div class="hotel-header">
+            <h1>
+                <%= hotel.name %>
+            </h1>
+            <p class="hotel-location">
+                <%= hotel.city %>
+            </p>
+            <p class="hotel-rating">Rating: <%= hotel.rating %>/5</p>
+            <!-- Container for the badges -->
+            <div class="amenities-badges">
+                <span class="badge">Wi-Fi</span>
+                <span class="badge">Pool</span>
+                <span class="badge">Breakfast</span>
+                <span class="badge">AC</span>
+                <span class="badge">Beach access</span>
+            </div>
+            <p class="hotel-description">
+                <%= hotel.description %>
+            </p>
+        </div>
+        <h2>Available Rooms</h2>
+    
+        <div class="rooms-grid">
+            <% rooms.forEach(room=> { %>
+                <div class="room-card">
+                    <h3>
+                        <%= room.name %>
+                    </h3>
+                    <p class="room-capacity">Capacity: <%= room.capacity %> person(s)</p>
+                    <p class="room-price">₹<%= room.price_per_night %> per night</p>
+                    <% if (user) { %>
+                        <a href="/bookings/book/<%= room.id %>" class="btn btn-primary">Book Now</a>
+                        <% } else { %>
+                            <a href="/login" class="btn btn-secondary">Login to Book</a>
+                            <% } %>
+                </div>
+                <% }) %>
+        </div>
+    </div>
+
+    <style>
+        /* --- Amenity Badges (Updated for Light Theme) --- */
+
+        .amenities-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 16px 0;
+            /* Added a bit more vertical space */
+        }
+
+        .badge {
+            background-color: #eef2ff;
+            /* Light blue/indigo background */
+            color: #4f46e5;
+            /* A strong indigo/blue for text */
+            border: 1px solid #e0e7ff;
+            /* A subtle, slightly darker border */
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            /* Bolder font weight for better readability */
+            white-space: nowrap;
+        }
+
+        .badge:hover {
+            background: #1a3d7c;
+            /* dark blue */
+            color: #fff;
+            /* white text on hover */
+            transform: translateY(-2px);
+        }
+    </style>
+    <%- include('../partials/footer') %>

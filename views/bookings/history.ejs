@@ -1,0 +1,49 @@
+<%- include('../partials/header') %>
+    <div class="container">
+        <h1>My Bookings</h1>
+        <% if (bookings && bookings.length> 0) { %>
+            <div class="bookings-list">
+                <% bookings.forEach(booking=> { %>
+                    <div class="booking-card card">
+                        <div class="booking-header">
+                            <h3>
+                                <%= booking.hotel_name %> - <%= booking.room_name %>
+                            </h3>
+                            <span class="booking-status">Confirmed</span>
+                        </div>
+                        <div class="booking-details">
+                            <div class="detail-item">
+                                <strong>Location:</strong>
+                                <%= booking.city %>
+                            </div>
+                            <div class="detail-item">
+                                <strong>Check-in:</strong>
+                                <%= new Date(booking.check_in_date).toLocaleDateString() %>
+                            </div>
+                            <div class="detail-item">
+                                <strong>Check-out:</strong>
+                                <%= new Date(booking.check_out_date).toLocaleDateString() %>
+                            </div>
+                            <div class="detail-item">
+                                <strong>Guests:</strong>
+                                <%= booking.guests %>
+                            </div>
+                            <div class="detail-item">
+                                <strong>Total Price:</strong> ₹<%= booking.total_price %>
+                            </div>
+                            <div class="detail-item">
+                                <strong>Booking ID:</strong> #<%= booking.id %>
+                            </div>
+                        </div>
+                    </div>
+                    <% }) %>
+            </div>
+            <% } else { %>
+                <div class="no-bookings card">
+                    <h3>No bookings found</h3>
+                    <p>You haven't made any bookings yet.</p>
+                    <a href="/hotels" class="btn btn-primary">Browse Hotels</a>
+                </div>
+                <% } %>
+    </div>
+    <%- include('../partials/footer') %>

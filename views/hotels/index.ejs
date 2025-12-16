@@ -1,0 +1,46 @@
+<%- include('../partials/header') %>
+    <div class="container">
+        <h1>Our Hotels</h1>
+
+        <div class="search-container" style="margin-bottom: 2rem; margin-top: 1rem;">
+            <form action="/hotels" method="GET" style="display: flex; gap: 10px; max-width: 600px; align-items: center;">
+                <input 
+                    type="text" 
+                    name="search" 
+                    placeholder="Search by hotel name or city..." 
+                    value="<%= typeof searchTerm !== 'undefined' ? searchTerm : '' %>"
+                    style="flex: 1; padding: 0.75rem 1rem; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 1rem;"
+                >
+                <button type="submit" class="btn btn-primary">Search</button>
+                
+                <% if (typeof searchTerm !== 'undefined' && searchTerm) { %>
+                    <a href="/hotels" class="btn btn-secondary" style="display: flex; align-items: center; justify-content: center;">Clear</a>
+                <% } %>
+            </form>
+        </div>
+
+        <div class="hotels-grid">
+            <% hotels.forEach(hotel=> { %>
+                <div class="hotel-card">
+                    <div class="hotel-image">
+                        <img src="<%= hotel.image || '/images/default-hotel.jpg' %>" alt="<%= hotel.name %>"
+                            loading="lazy">
+                    </div>
+                    <div class="hotel-info">
+                        <h3>
+                            <%= hotel.name %>
+                        </h3>
+                        <p class="hotel-location">
+                            <%= hotel.city %>
+                        </p>
+                        <p class="hotel-rating">Rating: <%= hotel.rating %>/5</p>
+                        <p class="hotel-description">
+                            <%= hotel.description %>
+                        </p>
+                        <a href="/hotels/<%= hotel.id %>" class="btn btn-secondary">View Rooms</a>
+                    </div>
+                </div>
+                <% }) %>
+        </div>
+    </div>
+    <%- include('../partials/footer') %>
